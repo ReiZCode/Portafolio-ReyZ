@@ -1,0 +1,159 @@
+---
+
+---
+<footer id="contacto" class="footer reveal">
+    <div class="inner">
+        <h2 class="title">¿Trabajamos juntos?</h2>
+        <p class="desc">
+            Abierto a proyectos, prácticas y colaboraciones.
+            Escríbeme o revisa mi trabajo.
+        </p>
+
+        <div class="actions">
+            <a class="f-btn mail" href="https://mail.google.com/mail/?view=cm&fs=1&to=zrena2005@gmail.com&su=Contacto%20desde%20portafolio"
+               target="_blank" rel="noreferrer"
+               id="mail-btn">
+                <img src="/mail.png" alt="Email" />
+                Email (zrena2005@gmail.com)
+            </a>
+
+            <a class="f-btn github" href="https://github.com/ReiZCode" target="_blank">
+                <img src="/github.png" alt="GitHub" />
+                GitHub
+            </a>
+
+            <a class="f-btn linkedin" href="https://linkedin.com/in/renato-z-707313348" target="_blank">
+                <img src="/linkedin.png" alt="LinkedIn" />
+                LinkedIn
+            </a>
+        </div>
+
+
+        <span id="mail-toast" class="toast" aria-live="polite"></span>
+        <span class="copy">
+      © {new Date().getFullYear()} Renato Zegarra
+    </span>
+    </div>
+</footer>
+
+<style>
+
+    .footer{
+        background: var(--footer-bg);
+        border-top: 1px solid var(--footer-border);
+        padding: 80px 20px 40px;
+    }
+
+    .footer .inner{
+        max-width: 1100px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .footer .title{
+        font-size: clamp(28px, 4vw, 40px);
+        font-weight: 900;
+        margin: 0;
+    }
+
+    .footer .desc{
+        margin: 14px auto 28px;
+        max-width: 520px;
+        color: var(--muted);
+        font-weight: 600;
+    }
+
+    .footer .actions{
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 32px;
+    }
+
+    .f-btn{
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 18px;
+        border-radius: 14px;
+        background: var(--footer-btn-bg);
+        border: 1px solid var(--ring);
+        font-weight: 800;
+        transition: transform .25s ease, background .25s ease;
+    }
+
+    .f-btn img{
+        width: 20px;
+        height: 20px;
+    }
+
+    .f-btn:hover{
+        transform: translateY(-3px);
+        background: var(--footer-btn-hover);
+    }
+
+    /* colores sutiles */
+    .f-btn.mail:hover{ border-color: #38ff4e; }
+    .f-btn.github:hover{ border-color: #ffffff; }
+    .f-btn.linkedin:hover{ border-color: #0a66c2; }
+
+    .copy{
+        opacity: .5;
+        font-size: 12px;
+    }
+
+
+    .footer.reveal{
+        transform: translateY(40px);
+        opacity: 0;
+    }
+    .footer.reveal.is-visible{
+        transform: translateY(0);
+        opacity: 1;
+        transition: .8s ease;
+    }
+
+    .toast{
+        position: fixed;
+        left: 50%;
+        bottom: 22px;
+        transform: translateX(-50%) translateY(10px);
+        background: rgba(255,255,255,.10);
+        border: 1px solid rgba(255,255,255,.18);
+        backdrop-filter: blur(10px);
+        padding: 10px 14px;
+        border-radius: 14px;
+        font-weight: 800;
+        font-size: 12px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .25s ease, transform .25s ease;
+        z-index: 99999;
+    }
+    .toast.show{
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+
+</style>
+
+<script is:inline>
+    const btn = document.getElementById("mail-btn");
+    const toast = document.getElementById("mail-toast");
+    const email = "zrena2005@gmail.com";
+
+    btn?.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(email);
+            if (toast) {
+                toast.textContent = "✅ Email copiado";
+                toast.classList.add("show");
+                setTimeout(() => toast.classList.remove("show"), 1400);
+            }
+        } catch {
+            // si el navegador bloquea clipboard, no pasa nada
+        }
+    });
+</script>

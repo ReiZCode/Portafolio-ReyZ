@@ -1,0 +1,278 @@
+---
+const { name, role, desc, photo, watermark } = Astro.props;
+
+---
+
+<section id="inicio" class="hero">
+    <div class="bg-watermark" aria-hidden="true">{watermark}</div>
+
+    <div class="orbs" aria-hidden="true">
+        {Array.from({ length: 10 }).map((_, i) => <span class={`orb o${i}`} />)}
+    </div>
+
+
+    <div class="content">
+        <div class="left">
+            <h1 class="hero-title">
+                <span id="typing" class="typing" data-text={`Hola, soy ${name}`}></span>
+                <span class="cursor">|</span>
+            </h1>
+
+
+            <p class="role">{role}</p>
+            <p class="desc">{desc}</p>
+        </div>
+
+        <div class="right">
+            <div class="photo reveal">
+                <img src={photo} alt={`Foto de ${name}`} />
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero{
+        min-height: 100vh;
+        display:flex;
+        align-items:center;
+        padding: 110px 20px 60px;
+        position:relative;
+        overflow:hidden;
+    }
+    .content{
+        max-width: 1250px;
+        margin: 0 auto;
+        width: 100%;
+        display:grid;
+        grid-template-columns: 1.1fr .9fr;
+        gap: 40px;
+        align-items:center;
+        position:relative;
+        z-index: 2;
+    }
+
+
+
+    h1{ margin:0; line-height: 1.05; }
+    .hi{
+        font-size: clamp(54px, 6vw, 78px); /* antes 42-56 */
+        font-weight: 900;
+    }
+
+    .me{
+        font-size: clamp(48px, 5.6vw, 76px); /* antes 36-54 */
+        font-weight: 900;
+    }
+
+    .role{
+        margin: 22px 0 12px;
+        font-size: clamp(18px, 2.1vw, 26px);
+        font-weight: 800;
+        opacity: .95;
+    }
+
+    .desc{
+        font-size: clamp(16px, 1.8vw, 22px);
+        line-height: 1.5;
+        max-width: 680px; /* más ancho para que ocupe */
+        color: var(--muted);
+        font-weight: 600;
+    }
+
+    /* estado inicial (oculta)
+    .reveal{
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+        transition:
+                opacity 0.9s ease,
+                transform 0.9s cubic-bezier(.2,.8,.2,1);
+    }
+
+
+    .reveal.is-visible{
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    */
+
+
+    .photo{
+        transition:
+                transform .6s cubic-bezier(.2,.8,.2,1),
+                box-shadow .6s ease;
+    }
+
+    @media (hover: hover){
+        .photo:hover{
+            transform: scale(1.03) rotate(-1deg);
+            box-shadow: 0 30px 70px rgba(0,0,0,.45);
+        }
+    }
+
+
+
+
+
+    .hero-title{ transition-delay: .05s; }
+    .role{ transition-delay: .15s; }
+    .desc{ transition-delay: .25s; }
+
+
+    .typing::after{
+        animation: caretBlink 1.2s steps(1) infinite;
+        opacity: .8;
+    }
+
+    .hero{
+        background:
+                radial-gradient(
+                        800px 400px at 80% 20%,
+                        rgba(56,255,78,.06),
+                        transparent 60%
+                );
+    }
+
+
+    @media (hover: hover){
+        .photo:hover::after{
+            opacity: 1;
+        }
+    }
+
+
+    .hero-title{
+        margin: 0;
+        line-height: 1.1;
+    }
+
+    /* texto que se escribe */
+    .typing{
+        font-size: clamp(50px, 7vw, 60px); /* 🔥 MÁS GRANDE */
+        font-weight: 900;
+        white-space: nowrap;
+        position: relative;
+    }
+
+    /* cursor | */
+    .typing::after{
+        content: "|";
+        margin-left: 6px;
+        animation: caretBlink 1s steps(1) infinite;
+        opacity: 1;
+    }
+
+    @keyframes caretBlink{
+        0%, 50% { opacity: 1; }
+        51%, 100% { opacity: 0; }
+    }
+
+    .typing{
+        font-size: clamp(50px, 7vw, 60px);
+        font-weight: 900;
+        white-space: nowrap;
+    }
+
+    .cursor{
+        font-size: clamp(50px, 7vw, 60px);
+        font-weight: 900;
+        margin-left: 4px;
+        animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink{
+        0%, 50% { opacity: 1; }
+        51%, 100% { opacity: 0; }
+    }
+
+
+
+    /* si el usuario tiene reduced motion, mostramos el texto normal */
+    @media (prefers-reduced-motion: reduce){
+        .typing::after{ animation: none; opacity: 0; }
+    }
+
+
+    .right{ display:flex; justify-content:center; }
+
+    /* ✅ sin borde blanco */
+    .photo{
+        width: min(460px, 78vw); /* antes 360px */
+        aspect-ratio: 1/1;
+        border-radius: 999px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        background: rgba(255,255,255,.06);
+    }
+
+    .photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+
+
+
+
+
+
+    @media (prefers-reduced-motion: reduce){
+        .orb{ animation:none; }
+    }
+
+
+
+
+</style>
+<script>
+    const startTyping = () => {
+        const el = document.getElementById("typing");
+        if (!el) return;
+
+        const text = el.dataset.text ?? "";
+        let index = 0;
+        let deleting = false;
+
+        const TYPE_SPEED = 90;
+        const DELETE_SPEED = 60;
+        const END_PAUSE = 1200;
+        const START_PAUSE = 500;
+
+        const loop = () => {
+            if (!deleting) {
+                el.textContent = text.slice(0, index + 1);
+                index++;
+
+                if (index === text.length) {
+                    setTimeout(() => (deleting = true), END_PAUSE);
+                }
+            } else {
+                el.textContent = text.slice(0, index - 1);
+                index--;
+
+                if (index === 0) {
+                    el.textContent = "";          // 👈 evita el flash
+                    deleting = false;
+                    setTimeout(() => {}, START_PAUSE);
+                }
+            }
+
+            setTimeout(loop, deleting ? DELETE_SPEED : TYPE_SPEED);
+        };
+
+        loop();
+    };
+
+
+
+
+
+    // corre siempre
+    startTyping();
+
+</script>
+
+
+
+
+
+

@@ -1,0 +1,437 @@
+---
+const { watermark } = Astro.props;
+
+const groups = [
+    {
+        title: "HABILIDADES\nFRONTEND",
+        headerIcon: "/front.png",
+        skills: [
+            { label: "HTML5", icon: "/html.png" },
+            { label: "CSS", icon: "/css3.png" },
+            { label: "JavaScript", icon: "/js.png" },
+            { label: "TypeScript", icon: "/type.png" },
+        ],
+        frameworksLabel: "Frameworks / Librerías",
+        frameworks: [
+            { label: "Angular", icon: "/angular.png" },
+            { label: "Vue", icon: "/vue.png" },
+            { label: "React", icon: "/react.png" },
+            { label: "Astro", icon: "/astro.png" },
+        ],
+    },
+    {
+        title: "HABILIDADES\nBACKEND",
+        headerIcon: "/back.png",
+        skills: [
+            { label: "Java", icon: "/java.png" },
+            { label: "C#", icon: "/csharp.png" },
+            { label: "Python", icon: "/python.png" },
+        ],
+        frameworksLabel: "Frameworks / Librerías",
+        frameworks: [
+            { label: "Spring Boot", icon: "/spring.png" },
+            { label: ".NET", icon: "/net.png" },
+            { label: "FastAPI", icon: "/fast.png" },
+        ],
+    },
+    {
+        title: "HABILIDADES\nMOVIL",
+        headerIcon: "/mobile.png",
+        skills: [
+            { label: "Dart", icon: "/dart.png" },
+            { label: "Kotlin", icon: "/kotlin.png" },
+            { label: "JavaScript", icon: "/js.png" },
+            { label: "TypeScript", icon: "/type.png" },
+        ],
+        frameworksLabel: "Frameworks / Librerías",
+        frameworks: [
+            { label: "Flutter", icon: "/flutter.png" },
+            { label: "Jetpack\nCompose", icon: "/jetpack.png" },
+            { label: "React\nNative", icon: "/react.png" },
+        ],
+    },
+];
+---
+
+<section id="habilidades" class="skills">
+    <span class="io-trigger" aria-hidden="true"></span>
+    <div class="bg-watermark" aria-hidden="true">{watermark}</div>
+
+    <!-- orbs opcional -->
+    <div class="orbs" aria-hidden="true">
+        {Array.from({ length: 8 }).map((_, i) => <span class={`orb o${i}`} />)}
+    </div>
+
+    <header class="skills-head reveal">
+        <h2 class="skills-title">HABILIDADES</h2>
+        <div class="skills-line" aria-hidden="true"></div>
+    </header>
+
+    <div class="grid">
+        {groups.map((g, idx) => (
+                <article class="card reveal">
+
+                    <div class="card-top">
+                        <div class="card-icon">
+                            <img src={g.headerIcon} alt="" loading="lazy" />
+                        </div>
+
+                        <h3 class="card-title">
+                            {g.title.split("\n").map((line) => (
+                                    <>
+                                        {line}
+                                        <br />
+                                    </>
+                            ))}
+                        </h3>
+                    </div>
+
+                    <div class="card-mid">
+                        <ul class="skill-list">
+                            {g.skills.map((s) => (
+                                    <li class="skill">
+                <span class="skill-ico">
+                  <img src={s.icon} alt="" loading="lazy" />
+                </span>
+                                        <span class="skill-name">{s.label}</span>
+                                    </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    <div class="card-bottom">
+                        <p class="fw-label">{g.frameworksLabel}</p>
+                        <div class="fw-row">
+                            {g.frameworks.map((f) => (
+                                    <span class="fw">
+                <img src={f.icon} alt="" loading="lazy" />
+                <span>{f.label}</span>
+              </span>
+                            ))}
+                        </div>
+                    </div>
+                </article>
+        ))}
+    </div>
+</section>
+
+<style>
+    .skills{
+        position: relative;
+        min-height: 100vh;
+        padding: 120px 20px 80px;
+
+        scroll-margin-top: 90px;
+    }
+
+    .io-trigger{
+        position: absolute;
+        top: 45vh;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        display: block;          /* ✅ IMPORTANTE */
+        pointer-events: none;
+        opacity: 0;              /* opcional */
+    }
+
+    .card-top .card-icon img{
+        filter: var(--card-top-icon-filter);
+        transition: filter .25s ease;
+    }
+
+
+
+    .skills-head{
+        position: relative;
+        z-index: 2;
+        max-width: 1250px;
+        margin: 0 auto 34px;
+        display: grid;
+        place-items: center;
+        gap: 14px;
+    }
+
+    .skills-title{
+        margin: 0;
+        font-weight: 900;
+        letter-spacing: 1px;
+        font-size: clamp(34px, 4vw, 54px);
+    }
+
+    .skills-line{
+        width: min(720px, 86vw);
+        height: 3px;
+        background: rgba(255,255,255,.65);
+        border-radius: 999px;
+        box-shadow: var(--shadow);
+    }
+
+    .grid{
+        position: relative;
+        z-index: 2;
+        max-width: 1250px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        align-items: start;
+    }
+
+    .card{
+        background: var(--bg-1);
+        border: 1px solid var(--ring);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+
+        /* 👇 transición suave */
+        transition:
+                transform .45s cubic-bezier(.2,.8,.2,1),
+                box-shadow .45s ease,
+                border-color .45s ease;
+        will-change: transform;
+    }
+
+    .card:hover{
+        transform: translateY(-10px) scale(1.015);
+        box-shadow:
+                0 20px 50px rgba(0,0,0,.45),
+                0 0 0 1px rgba(56,255,78,.35);
+        border-color: rgba(56,255,78,.45); /* verde suave */
+    }
+
+
+
+    .card-icon{
+        transition: transform .45s cubic-bezier(.2,.8,.2,1),
+        background .45s ease;
+    }
+
+    .card:hover .card-icon{
+        transform: rotate(-6deg) scale(1.08);
+        background: rgba(56,255,78,.15);
+    }
+
+
+    .fw{
+        transition: transform .3s ease, background .3s ease;
+    }
+
+    .card:hover .fw{
+        transform: translateY(-2px);
+        background: rgba(255,255,255,.12);
+    }
+
+
+    @media (hover: hover){
+        .card:hover{
+            transform: translateY(-10px) scale(1.015);
+        }
+    }
+
+
+    /*
+
+    .reveal{
+        --d: 0ms;
+        opacity: 0;
+        transform: translateY(34px) scale(.98);
+        transition:
+                opacity .55s ease,
+                transform .55s cubic-bezier(.2,.8,.2,1);
+        transition-delay: var(--d);
+        will-change: transform, opacity;
+    }
+
+
+    .reveal.is-visible{
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    */
+
+
+
+
+    /* ✅ cards sólidas, no transparentes */
+    .card{
+        background: var(--bg-1);
+        border: 1px solid var(--ring);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+    }
+
+    .card-top{
+        padding: 18px 18px 12px;
+        display: grid;
+        grid-template-columns: 56px 1fr;
+        gap: 14px;
+        align-items: center;
+        background: var(--card-head-bg);
+        border-bottom: 1px solid var(--ring);
+    }
+
+    .card-icon{
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: rgba(255,255,255,.06);
+        border: 1px solid var(--ring);
+    }
+    .card-icon img{
+        width: 34px; height: 34px;
+        object-fit: contain;
+        display:block;
+    }
+
+    .card-title{
+        margin: 0;
+        font-weight: 900;
+        line-height: 1.15;
+        letter-spacing: .5px;
+        font-size: 18px;
+        white-space: pre-line;
+    }
+
+    .card-mid{ padding: 16px 18px; }
+
+    .skill-list{
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 12px;
+    }
+
+    .skill{
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(255,255,255,.06);
+        border: 1px solid var(--ring);
+    }
+
+    .skill-ico{
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: rgba(255,255,255,.06);
+        border: 1px solid var(--ring);
+        flex: 0 0 auto;
+    }
+    .skill-ico img{
+        width: 20px; height: 20px;
+        object-fit: contain;
+        display:block;
+    }
+
+    .skill-name{
+        font-weight: 800;
+        opacity: .95;
+    }
+
+    .card-bottom{
+        padding: 14px 18px 18px;
+        background: rgba(255,255,255,.04);
+        border-top: 1px solid var(--ring);
+    }
+
+    .fw-label{
+        margin: 0 0 12px;
+        font-size: 12px;
+        opacity: .65;
+        text-align: center;
+        font-weight: 700;
+    }
+
+    .fw-row{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .fw{
+        display:flex;
+        align-items:center;
+        gap: 8px;
+        font-weight: 800;
+        font-size: 12px;
+        opacity: .95;
+        padding: 8px 10px;
+        border-radius: 999px;
+        background: rgba(255,255,255,.06);
+        border: 1px solid var(--ring);
+    }
+    .fw img{
+        width: 18px; height: 18px;
+        object-fit: contain;
+        display:block;
+    }
+
+
+
+    @media (max-width: 980px){
+        .grid{ grid-template-columns: 1fr; }
+    }
+
+
+/*
+    @media (prefers-reduced-motion: reduce){
+        .reveal{ transition: none !important; transform: none !important; }
+    }
+*/
+</style>
+
+<script>
+    const revealOnView = () => {
+        const elements = document.querySelectorAll<HTMLElement>(
+            "#habilidades .reveal"
+        );
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    const el = entry.target as HTMLElement;
+                    if (entry.isIntersecting) {
+                        el.classList.add("is-visible");
+                        observer.unobserve(el); // 👈 deja de observar para evitar flicker
+                    }
+
+                });
+            },
+            {
+                threshold: 0.15,
+                rootMargin: "0px 0px -20% 0px",
+            }
+        );
+
+        elements.forEach((el, i) => {
+            if (el.classList.contains("card")) {
+                el.style.setProperty("--d", `${i * 90}ms`);
+            }
+            observer.observe(el);
+        });
+    };
+
+    revealOnView();
+</script>
+
+
+
+
+
+
+
+
+
+

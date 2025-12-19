@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroHome from "../components/HeroHome.astro";
+import SkillsSection from "../components/SkillsSection.astro";
+import Projects from "../components/Projects.astro";
+import Footer from "../components/Footer.astro";
+---
+<BaseLayout title="Renato Zegarra | Portafolio">
+    <HeroHome
+            name="Renato"
+            role="Estudiante de Ingeniería de Software."
+            desc="Me apasiona transformar ideas en productos digitales y disfruto de aprender nuevas tecnologías y enfrentar retos técnicos."
+            photo="/mo.jpg"
+            watermark="REYZ"
+    />
+    <SkillsSection watermark="REYZ" />
+    <Projects watermark="REYZ" />
+    <Footer/>
+
+
+</BaseLayout>

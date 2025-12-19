@@ -1,0 +1,154 @@
+:root{
+    --bg-0: #0e1430;       /* fondo */
+    --bg-1: #151c3d;       /* pills */
+    --bg-2: #1c2450;       /* hover */
+    --text: #e9ecff;
+    --muted: #b7bddc;
+    --primary: #38ff4e;    /* verde INICIO */
+    --ring: rgba(255,255,255,.14);
+    --shadow: 0 8px 30px rgba(0,0,0,.28);
+    --watermark-stroke: rgba(255,255,255,.50);
+    --orb-color: rgba(255,255,255,.14);
+    --card-head-bg: var(--bg-2); /* DARK por defecto */
+    --card-top-icon-filter: none; /* dark: normal */
+
+
+    --footer-bg: #0b0b0b;
+    --footer-border: rgba(255,255,255,.08);
+    --footer-btn-bg: rgba(255,255,255,.06);
+    --footer-btn-hover: rgba(255,255,255,.12);
+
+
+    --theme-fade: 0; /* 0 = no overlay */
+}
+
+html { scroll-behavior: smooth; }
+
+
+
+:root[data-theme="light"]{
+    --bg-0: #f6f7ff;
+    --bg-1: #ffffff;
+    --bg-2: #eef1ff;
+    --text: #0b1023;
+    --muted: #3d4566;
+    --ring: rgba(0,0,0,.10);
+    --shadow: 0 10px 30px rgba(10,20,60,.12);
+    --watermark-stroke: rgba(11,16,35,.35);  /* watermark oscuro */
+    --orb-color: rgba(37, 166, 255, 0.62);   /* celeste claro */
+    --card-head-bg: rgba(37, 166, 255, 0.42); /* celeste claro */
+    --card-top-icon-filter: brightness(.35) saturate(1.1) contrast(1.15);
+
+
+
+    --footer-bg: #90ceff;                 /* celeste claro */
+    --footer-border: rgba(30,80,140,.18);
+    --footer-btn-bg: rgba(255,255,255,.65);
+    --footer-btn-hover: rgba(255,255,255,.85);
+}
+
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; }
+body{ background: var(--bg-0); color: var(--text); }
+a{ color: inherit; text-decoration:none; }
+
+
+
+
+
+
+.orbs{
+    position:absolute;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+}
+
+.orb{
+    position:absolute;
+    border-radius: 999px;
+    background: var(--orb-color);
+    filter: blur(.25px);
+    will-change: transform;
+    animation: floaty 7s ease-in-out infinite !important;
+    transform: translate3d(0,0,0);
+}
+
+
+
+@keyframes floaty{
+    0%,100% { transform: translate3d(0,0,0); }
+    50%     { transform: translate3d(var(--tx), var(--ty), 0); }
+}
+
+
+
+.o0{ left: 6%;  bottom: 14%; width: 46px; height: 46px; --tx: 12px;  --ty: -14px; animation-delay: -2s; }
+.o1{ left: 14%; bottom: 22%; width: 26px; height: 26px; opacity:.8;  --tx: -10px; --ty: -10px; animation-delay: -6s; }
+.o2{ left: 22%; bottom: 8%;  width: 56px; height: 56px; opacity:.65; --tx: 16px;  --ty: 10px;  animation-delay: -4s; }
+.o3{ left: 44%; bottom: 6%;  width: 36px; height: 36px; opacity:.55; --tx: -14px; --ty: 12px;  animation-delay: -8s; }
+.o4{ right: 12%; bottom: 18%;width: 34px; height: 34px; opacity:.55; --tx: 10px;  --ty: -14px; animation-delay: -5s; }
+.o5{ right: 6%;  bottom: 10%;width: 58px; height: 58px; opacity:.45; --tx: -18px; --ty: 14px;  animation-delay: -10s; }
+.o6{ right: 34%; top: 22%;  width: 24px; height: 24px; opacity:.55; --tx: 8px;   --ty: 12px;  animation-delay: -3s; }
+.o7{ left: 6%;  top: 28%;   width: 34px; height: 34px; opacity:.35; --tx: -10px; --ty: -14px; animation-delay: -7s; }
+.o8{ right: 2%;  top: 42%;  width: 44px; height: 44px; opacity:.35; --tx: 14px;  --ty: -10px; animation-delay: -9s; }
+.o9{ right: 18%; top: 70%;  width: 26px; height: 26px; opacity:.30; --tx: -12px; --ty: 10px;  animation-delay: -6s; }
+
+
+
+
+@media (prefers-reduced-motion: reduce){
+    .orb{ animation:none; }
+}
+
+
+
+/* ✅ watermark más grande */
+.bg-watermark{
+    position:absolute;
+    inset: 80px 0 auto 0;
+    text-align:center;
+    font-weight: 900;
+    letter-spacing: 10px;
+    font-size: clamp(150px, 24vw, 480px); /* antes 110-260 */
+    color: transparent;
+    -webkit-text-stroke: 1px var(--watermark-stroke);
+    opacity: .9;
+    z-index: 0;
+    pointer-events:none;
+}
+
+/* =========================
+   REVEAL GLOBAL (1 sola vez)
+   ========================= */
+.reveal{
+    --d: 0ms; /* 👈 ESTO ES LA CLAVE QUE FALTABA */
+    opacity: 0;
+    transform: translateY(28px) scale(.98);
+    transition:
+            opacity .6s ease,
+            transform .6s cubic-bezier(.2,.8,.2,1);
+    transition-delay: 0ms;
+}
+
+.reveal.is-visible{
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition-delay: var(--d);
+}
+
+
+
+body::before{
+    content:"";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: var(--bg-0);
+    opacity: var(--theme-fade);
+    transition: opacity .2s ease;
+    z-index: 999999;
+}
+
+
+

@@ -1,0 +1,32 @@
+---
+const base = import.meta.env.BASE_URL || "/";
+const pathname = Astro.url.pathname;
+
+// idioma actual por ruta
+const currentLang = pathname.startsWith(`${base}/es`) ? "es" : "en";
+
+// path sin prefijo de idioma
+const pathWithoutLang =
+    currentLang === "es"
+        ? pathname.replace(`${base}/es`, "")
+        : pathname.replace(base, "");
+
+// construir ruta traducida
+function translatedPath(lang: "en" | "es") {
+    return lang === "en"
+        ? `${base}${pathWithoutLang}`
+        : `${base}/es${pathWithoutLang}`;
+}
+---
+
+<div class="lang">
+    <a class:list={["pill", currentLang==="en" && "active"]} href={translatedPath("en")}>EN</a>
+    <a class:list={["pill", currentLang==="es" && "active"]} href={translatedPath("es")}>ES</a>
+</div>
+
+<style>
+    .lang{ display:flex; gap:.4rem; background: var(--bg-1); padding:.35rem; border-radius: .9rem; border: 1px solid var(--ring); box-shadow: var(--shadow); }
+    .pill{ padding:.35rem .7rem; border-radius:.7rem; font-weight:700; font-size:.8rem; opacity:.85; }
+    .pill:hover{ background: var(--bg-2); opacity:1; }
+    .active{ background: rgba(255,255,255,.08); opacity:1; }
+</style>

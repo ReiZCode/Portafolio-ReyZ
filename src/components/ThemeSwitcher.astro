@@ -1,0 +1,45 @@
+<button id="themeBtn" class="theme" aria-label="Cambiar tema">
+    <span class="moon">☾</span>
+</button>
+
+<script>
+    const btn = document.getElementById("themeBtn");
+    const root = document.documentElement;
+
+    const saved = localStorage.getItem("theme");
+    if (saved) root.setAttribute("data-theme", saved);
+
+    btn?.addEventListener("click", () => {
+        // activa fade
+        root.style.setProperty("--theme-fade", "1");
+
+        setTimeout(() => {
+            const next =
+                root.getAttribute("data-theme") === "light" ? "dark" : "light";
+
+            root.setAttribute("data-theme", next);
+            localStorage.setItem("theme", next);
+
+            // quita fade
+            requestAnimationFrame(() => {
+                root.style.setProperty("--theme-fade", "0");
+            });
+        }, 120);
+    });
+
+</script>
+
+<style>
+    .theme{
+        display:grid; place-items:center;
+        width: 44px; height: 38px;
+        border-radius: 12px;
+        background: var(--bg-1);
+        border: 1px solid var(--ring);
+        box-shadow: var(--shadow);
+        color: var(--text);
+        cursor:pointer;
+    }
+    .theme:hover{ background: var(--bg-2); }
+    .moon{ font-size: 18px; transform: translateY(-1px); opacity:.9; }
+</style>
