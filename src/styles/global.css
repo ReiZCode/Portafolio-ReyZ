@@ -1,16 +1,16 @@
 :root{
-    --bg-0: #0e1430;       /* fondo */
-    --bg-1: #151c3d;       /* pills */
-    --bg-2: #1c2450;       /* hover */
+    --bg-0: #0e1430;
+    --bg-1: #151c3d;
+    --bg-2: #1c2450;
     --text: #e9ecff;
     --muted: #b7bddc;
-    --primary: #38ff4e;    /* verde INICIO */
+    --primary: #38ff4e;
     --ring: rgba(255,255,255,.14);
     --shadow: 0 8px 30px rgba(0,0,0,.28);
     --watermark-stroke: rgba(255,255,255,.50);
     --orb-color: rgba(255,255,255,.14);
-    --card-head-bg: var(--bg-2); /* DARK por defecto */
-    --card-top-icon-filter: none; /* dark: normal */
+    --card-head-bg: var(--bg-2);
+    --card-top-icon-filter: none;
 
 
     --footer-bg: #0b0b0b;
@@ -19,7 +19,7 @@
     --footer-btn-hover: rgba(255,255,255,.12);
 
 
-    --theme-fade: 0; /* 0 = no overlay */
+    --theme-fade: 0;
 }
 
 html { scroll-behavior: smooth; }
@@ -34,14 +34,14 @@ html { scroll-behavior: smooth; }
     --muted: #3d4566;
     --ring: rgba(0,0,0,.10);
     --shadow: 0 10px 30px rgba(10,20,60,.12);
-    --watermark-stroke: rgba(11,16,35,.35);  /* watermark oscuro */
-    --orb-color: rgba(37, 166, 255, 0.62);   /* celeste claro */
-    --card-head-bg: rgba(37, 166, 255, 0.42); /* celeste claro */
+    --watermark-stroke: rgba(11,16,35,.35);
+    --orb-color: rgba(37, 166, 255, 0.62);
+    --card-head-bg: rgba(37, 166, 255, 0.42);
     --card-top-icon-filter: brightness(.35) saturate(1.1) contrast(1.15);
 
 
 
-    --footer-bg: #90ceff;                 /* celeste claro */
+    --footer-bg: #90ceff;
     --footer-border: rgba(30,80,140,.18);
     --footer-btn-bg: rgba(255,255,255,.65);
     --footer-btn-hover: rgba(255,255,255,.85);
@@ -103,7 +103,6 @@ a{ color: inherit; text-decoration:none; }
 
 
 
-/* ✅ watermark más grande */
 .bg-watermark{
     position:absolute;
     inset: 80px 0 auto 0;
@@ -118,11 +117,9 @@ a{ color: inherit; text-decoration:none; }
     pointer-events:none;
 }
 
-/* =========================
-   REVEAL GLOBAL (1 sola vez)
-   ========================= */
+
 .reveal{
-    --d: 0ms; /* 👈 ESTO ES LA CLAVE QUE FALTABA */
+    --d: 0ms;
     opacity: 0;
     transform: translateY(28px) scale(.98);
     transition:

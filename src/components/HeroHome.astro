@@ -1,5 +1,5 @@
 ---
-const { name, role, desc, photo, watermark } = Astro.props;
+const { watermark, t } = Astro.props;
 
 ---
 
@@ -14,18 +14,18 @@ const { name, role, desc, photo, watermark } = Astro.props;
     <div class="content">
         <div class="left">
             <h1 class="hero-title">
-                <span id="typing" class="typing" data-text={`Hola, soy ${name}`}></span>
+                <span id="typing" class="typing" data-text={t("heroTitle1")}></span>
                 <span class="cursor">|</span>
             </h1>
 
 
-            <p class="role">{role}</p>
-            <p class="desc">{desc}</p>
+            <p class="role">{t("heroTitle2")}</p>
+            <p class="desc">{t("heroDescription")}</p>
         </div>
 
         <div class="right">
             <div class="photo reveal">
-                <img src={photo} alt={`Foto de ${name}`} />
+                <img src="/me.png" alt="Fotome" />
             </div>
 
         </div>
@@ -57,12 +57,12 @@ const { name, role, desc, photo, watermark } = Astro.props;
 
     h1{ margin:0; line-height: 1.05; }
     .hi{
-        font-size: clamp(54px, 6vw, 78px); /* antes 42-56 */
+        font-size: clamp(54px, 6vw, 78px);
         font-weight: 900;
     }
 
     .me{
-        font-size: clamp(48px, 5.6vw, 76px); /* antes 36-54 */
+        font-size: clamp(48px, 5.6vw, 76px);
         font-weight: 900;
     }
 
@@ -76,27 +76,10 @@ const { name, role, desc, photo, watermark } = Astro.props;
     .desc{
         font-size: clamp(16px, 1.8vw, 22px);
         line-height: 1.5;
-        max-width: 680px; /* más ancho para que ocupe */
+        max-width: 680px;
         color: var(--muted);
         font-weight: 600;
     }
-
-    /* estado inicial (oculta)
-    .reveal{
-        opacity: 0;
-        transform: translateY(30px) scale(0.96);
-        transition:
-                opacity 0.9s ease,
-                transform 0.9s cubic-bezier(.2,.8,.2,1);
-    }
-
-
-    .reveal.is-visible{
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-
-    */
 
 
     .photo{
@@ -148,15 +131,13 @@ const { name, role, desc, photo, watermark } = Astro.props;
         line-height: 1.1;
     }
 
-    /* texto que se escribe */
     .typing{
-        font-size: clamp(50px, 7vw, 60px); /* 🔥 MÁS GRANDE */
+        font-size: clamp(50px, 7vw, 60px);
         font-weight: 900;
         white-space: nowrap;
         position: relative;
     }
 
-    /* cursor | */
     .typing::after{
         content: "|";
         margin-left: 6px;
@@ -189,7 +170,6 @@ const { name, role, desc, photo, watermark } = Astro.props;
 
 
 
-    /* si el usuario tiene reduced motion, mostramos el texto normal */
     @media (prefers-reduced-motion: reduce){
         .typing::after{ animation: none; opacity: 0; }
     }
@@ -197,9 +177,8 @@ const { name, role, desc, photo, watermark } = Astro.props;
 
     .right{ display:flex; justify-content:center; }
 
-    /* ✅ sin borde blanco */
     .photo{
-        width: min(460px, 78vw); /* antes 360px */
+        width: min(460px, 78vw);
         aspect-ratio: 1/1;
         border-radius: 999px;
         overflow: hidden;
@@ -250,7 +229,7 @@ const { name, role, desc, photo, watermark } = Astro.props;
                 index--;
 
                 if (index === 0) {
-                    el.textContent = "";          // 👈 evita el flash
+                    el.textContent = "";
                     deleting = false;
                     setTimeout(() => {}, START_PAUSE);
                 }
@@ -262,11 +241,6 @@ const { name, role, desc, photo, watermark } = Astro.props;
         loop();
     };
 
-
-
-
-
-    // corre siempre
     startTyping();
 
 </script>

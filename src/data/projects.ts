@@ -1,25 +1,25 @@
 export type StackItem = { key: string; icon: string };
 
 export type Project = {
-    id: string;          // 👈 slug único
+    id: string;
     title: string;
     desc: string;
     image: string;
     demo?: string;
     github?: string;
-    video?: string;      // url embed o mp4
-    gallery?: string[];  // más imágenes
+    video?: string;
+    gallery?: string[];
     stack: StackItem[];
 };
 
 export const projects: Project[] = [
     {
         id: "gigmap-mobile",
-        title: "Gigmap - App mobile",
+        title: "Gigmap - App mobile (Android)",
         desc: "GigMap es una plataforma que conecta a fans con conciertos y eventos musicales, permitiendo descubrir gigs, artistas y experiencias en vivo de forma sencilla e intuitiva.",
         image: "/gigmap-app.png",
         demo: "https://example.com",
-        github: "https://github.com/example",
+        github: "https://github.com/Gigmap-Project/Gigmap-mobile-flutter",
         video: "https://www.youtube.com/embed/4ypL066T7xk",
         gallery: ["/gigmap-app.png", "/gigmap-image.png"],
         stack: [

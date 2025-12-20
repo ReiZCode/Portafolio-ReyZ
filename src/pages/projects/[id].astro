@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectDetails from "../../components/ProjectDetails.astro";
-import { projects } from "../../data/projects";
+import { projects } from "../../data/projects.ts";
 
 export function getStaticPaths() {
     return projects.map((p) => ({
@@ -9,12 +9,14 @@ export function getStaticPaths() {
     }));
 }
 
+const base = import.meta.env.BASE_URL || "/";
 const { id } = Astro.params;
+
 const project = projects.find((p) => p.id === id);
 
-if (!project) return Astro.redirect("/#proyectos");
+if (!project) return Astro.redirect(`${base}#proyectos`);
 ---
 
-<BaseLayout title={`${project.title} | Portafolio`}>
+<BaseLayout title={`${project.title} | Portfolio`} lang="en">
     <ProjectDetails project={project} />
 </BaseLayout>

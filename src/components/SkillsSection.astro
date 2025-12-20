@@ -1,9 +1,9 @@
 ---
-const { watermark } = Astro.props;
+const { watermark, t} = Astro.props;
 
 const groups = [
     {
-        title: "HABILIDADES\nFRONTEND",
+        title: `${t("skillsFrontend")}`,
         headerIcon: "/front.png",
         skills: [
             { label: "HTML5", icon: "/html.png" },
@@ -11,23 +11,22 @@ const groups = [
             { label: "JavaScript", icon: "/js.png" },
             { label: "TypeScript", icon: "/type.png" },
         ],
-        frameworksLabel: "Frameworks / Librerías",
+        frameworksLabel: `${t("frameworksLabelSkills")}`,
         frameworks: [
             { label: "Angular", icon: "/angular.png" },
             { label: "Vue", icon: "/vue.png" },
-            { label: "React", icon: "/react.png" },
             { label: "Astro", icon: "/astro.png" },
         ],
     },
     {
-        title: "HABILIDADES\nBACKEND",
+        title: `${t("skillsBackend")}`,
         headerIcon: "/back.png",
         skills: [
             { label: "Java", icon: "/java.png" },
             { label: "C#", icon: "/csharp.png" },
             { label: "Python", icon: "/python.png" },
         ],
-        frameworksLabel: "Frameworks / Librerías",
+        frameworksLabel: `${t("frameworksLabelSkills")}`,
         frameworks: [
             { label: "Spring Boot", icon: "/spring.png" },
             { label: ".NET", icon: "/net.png" },
@@ -35,7 +34,7 @@ const groups = [
         ],
     },
     {
-        title: "HABILIDADES\nMOVIL",
+        title: `${t("skillsMobile")}`,
         headerIcon: "/mobile.png",
         skills: [
             { label: "Dart", icon: "/dart.png" },
@@ -43,11 +42,11 @@ const groups = [
             { label: "JavaScript", icon: "/js.png" },
             { label: "TypeScript", icon: "/type.png" },
         ],
-        frameworksLabel: "Frameworks / Librerías",
+        frameworksLabel: `${t("frameworksLabelSkills")}`,
         frameworks: [
             { label: "Flutter", icon: "/flutter.png" },
             { label: "Jetpack\nCompose", icon: "/jetpack.png" },
-            { label: "React\nNative", icon: "/react.png" },
+
         ],
     },
 ];
@@ -57,13 +56,12 @@ const groups = [
     <span class="io-trigger" aria-hidden="true"></span>
     <div class="bg-watermark" aria-hidden="true">{watermark}</div>
 
-    <!-- orbs opcional -->
     <div class="orbs" aria-hidden="true">
         {Array.from({ length: 8 }).map((_, i) => <span class={`orb o${i}`} />)}
     </div>
 
     <header class="skills-head reveal">
-        <h2 class="skills-title">HABILIDADES</h2>
+        <h2 class="skills-title">{t("skillsTitle")}</h2>
         <div class="skills-line" aria-hidden="true"></div>
     </header>
 
@@ -130,9 +128,9 @@ const groups = [
         left: 0;
         width: 100%;
         height: 1px;
-        display: block;          /* ✅ IMPORTANTE */
+        display: block;
         pointer-events: none;
-        opacity: 0;              /* opcional */
+        opacity: 0;
     }
 
     .card-top .card-icon img{
@@ -185,7 +183,6 @@ const groups = [
         box-shadow: var(--shadow);
         overflow: hidden;
 
-        /* 👇 transición suave */
         transition:
                 transform .45s cubic-bezier(.2,.8,.2,1),
                 box-shadow .45s ease,
@@ -198,7 +195,7 @@ const groups = [
         box-shadow:
                 0 20px 50px rgba(0,0,0,.45),
                 0 0 0 1px rgba(56,255,78,.35);
-        border-color: rgba(56,255,78,.45); /* verde suave */
+        border-color: rgba(56,255,78,.45);
     }
 
 
@@ -231,30 +228,7 @@ const groups = [
     }
 
 
-    /*
 
-    .reveal{
-        --d: 0ms;
-        opacity: 0;
-        transform: translateY(34px) scale(.98);
-        transition:
-                opacity .55s ease,
-                transform .55s cubic-bezier(.2,.8,.2,1);
-        transition-delay: var(--d);
-        will-change: transform, opacity;
-    }
-
-
-    .reveal.is-visible{
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-    */
-
-
-
-
-    /* ✅ cards sólidas, no transparentes */
     .card{
         background: var(--bg-1);
         border: 1px solid var(--ring);
@@ -384,12 +358,6 @@ const groups = [
         .grid{ grid-template-columns: 1fr; }
     }
 
-
-/*
-    @media (prefers-reduced-motion: reduce){
-        .reveal{ transition: none !important; transform: none !important; }
-    }
-*/
 </style>
 
 <script>
@@ -404,7 +372,7 @@ const groups = [
                     const el = entry.target as HTMLElement;
                     if (entry.isIntersecting) {
                         el.classList.add("is-visible");
-                        observer.unobserve(el); // 👈 deja de observar para evitar flicker
+                        observer.unobserve(el);
                     }
 
                 });

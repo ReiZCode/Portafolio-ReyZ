@@ -1,6 +1,12 @@
 
 
 ---
+
+const base = import.meta.env.BASE_URL || "/";
+const pathname = Astro.url.pathname;
+const isEs = pathname.startsWith(`${base}es`);
+const home = isEs ? `${base}es/` : `${base}`;
+
 type StackItem = { key: string; icon: string };
 
 type Project = {
@@ -20,13 +26,12 @@ const { project } = Astro.props as { project: Project };
 
 
 <section class="pd">
-    <a class="back" href="/#proyectos">← Volver a proyectos</a>
+    <a class="back" href={`${home}#proyectos`}>← Volver a proyectos</a>
     <header class="top">
         <div class="orbs" aria-hidden="true">
             {Array.from({ length: 10 }).map((_, i) => <span class={`orb o${i}`} />)}
         </div>
 
-        <!-- COLUMNA IZQUIERDA -->
         <div class="media-col">
             <div class="hero">
                 <img
@@ -50,7 +55,6 @@ const { project } = Astro.props as { project: Project };
 
         </div>
 
-        <!-- COLUMNA DERECHA -->
         <div class="info">
             <h1>{project.title}</h1>
             <p class="desc">{project.desc}</p>
@@ -113,7 +117,6 @@ const { project } = Astro.props as { project: Project };
         margin-top: 16px;
     }
 
-    /* BOTÓN DEMO GRANDE */
     .btn-demo{
         padding: 14px 28px;
         font-size: 14px;
@@ -136,7 +139,6 @@ const { project } = Astro.props as { project: Project };
         filter: brightness(1.08);
     }
 
-    /* BOTÓN ICONO GITHUB */
     .btn-icon{
         width: 48px;
         height: 48px;
@@ -235,7 +237,6 @@ const { project } = Astro.props as { project: Project };
     }
 
 
-    /* Thumbnails */
     .thumbs{
         margin-top: 14px;
         display: flex;
@@ -290,7 +291,6 @@ const { project } = Astro.props as { project: Project };
             btn.classList.add("active");
         });
 
-        // Activar la primera por defecto
         if (idx === 0) btn.classList.add("active");
     });
 </script>

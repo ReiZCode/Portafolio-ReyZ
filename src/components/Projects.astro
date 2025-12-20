@@ -1,7 +1,7 @@
 ---
 import { projects } from "../data/projects";
 
-const { watermark = "REYZ" } = Astro.props;
+const { watermark = "REYZ" , t} = Astro.props;
 
 const featured = projects[0];
 const rest = projects.slice(1);
@@ -15,19 +15,18 @@ const rest = projects.slice(1);
     </div>
 
     <header class="head reveal">
-        <h2 class="title">PROYECTOS</h2>
-        <p class="sub">Algunos proyectos destacados. Dale click a una card para ver más.</p>
+        <h2 class="title">{t("projectsTitle")}</h2>
+        <p class="sub">{t("projectsDescription")}</p>
         <div class="line" aria-hidden="true"></div>
     </header>
 
-    <!-- Featured -->
     <article class="featured reveal">
         <div class="f-media">
             <img src={featured.image} alt={featured.title} loading="lazy" />
         </div>
 
         <div class="f-body">
-            <div class="badge">DESTACADO</div>
+            <div class="badge">{t("destacado")}</div>
             <h3 class="f-title">{featured.title}</h3>
             <p class="f-desc">{featured.desc}</p>
 
@@ -49,7 +48,6 @@ const rest = projects.slice(1);
         </div>
     </article>
 
-    <!-- Grid -->
     <div class="grid">
         {rest.map((p) => (
                 <article class="card reveal">
@@ -242,7 +240,6 @@ const rest = projects.slice(1);
         el.addEventListener("click", (e) => {
             const target = e.target;
 
-            // ✅ Si clickeas un link (Demo/GitHub), no hacemos nada extra
             if (target instanceof HTMLAnchorElement) return;
 
             const v = el.getAttribute("data-open");
@@ -252,7 +249,6 @@ const rest = projects.slice(1);
             const p = projects[idx];
             if (!p?.demo) return;
 
-            // ✅ Click en la card abre la demo
             window.open(p.demo, "_blank", "noopener,noreferrer");
         });
     });

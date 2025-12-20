@@ -2,15 +2,24 @@
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import ThemeSwitcher from "./ThemeSwitcher.astro";
 
+const { lang = "en", t } = Astro.props;
+
+const base = import.meta.env.BASE_URL || "/";
+const home = lang === "es" ? `${base}es/` : base;
 
 const items = [
-    { label: "INICIO", to: "/#inicio", hash: "#inicio" },
-    { label: "HABILIDADES", to: "/#habilidades", hash: "#habilidades" },
-    { label: "PROYECTOS", to: "/#proyectos", hash: "#proyectos" },
-    { label: "CONTACTAME", to: "/#contacto", hash: "#contacto" },
-];
-
+    { key: "inicio", hash: "#inicio" },
+    { key: "habilidades", hash: "#habilidades" },
+    { key: "proyectos", hash: "#proyectos" },
+    { key: "contactame", hash: "#contacto" },
+].map((it) => ({
+    label: t(it.key),
+    to: `${home}${it.hash}`,
+    hash: it.hash,
+}));
 ---
+
+
 
 <header class="nav-wrap">
     <nav class="nav">
@@ -29,12 +38,14 @@ const items = [
         </div>
 
         <div class="right">
-            <LanguageSwitcher />
+            <LanguageSwitcher lang={lang} />
+
             <ThemeSwitcher />
 
-            <a class="cv" href="/cv.pdf" target="_blank" rel="noreferrer">
-                <span class="pdf">PDF</span>
-                <span>DESCARGAR CV</span>
+            <a class="cv" href={`${import.meta.env.BASE_URL}cv.pdf`} target="_blank" rel="noreferrer">
+
+            <span class="pdf">PDF</span>
+                <span>{t("cv")}</span>
             </a>
         </div>
     </nav>
@@ -161,19 +172,16 @@ const items = [
             links.forEach((a) => {
                 a.addEventListener("click", (e) => {
                     const href = a.getAttribute("href") || "/";
-                    const hash = a.getAttribute("data-hash"); // "#inicio"
+                    const hash = a.getAttribute("data-hash");
                     if (!hash) return;
 
-                    // Intentar scroll SOLO si el target existe en ESTA página
                     const id = hash.replace("#", "");
                     const target = document.getElementById(id);
 
                     if (!target) {
-                        // Estamos en /projects/... (o no existe la sección): navegar normal
-                        return; // ✅ dejamos que el browser use href="/#inicio"
+                        return;
                     }
 
-                    // Estamos en index y sí existe: smooth scroll
                     e.preventDefault();
 
                     const top =
@@ -185,7 +193,6 @@ const items = [
                 });
             });
 
-            // Scroll spy SOLO si hay secciones reales en la página
             const ids = links
                 .map((a) => (a.getAttribute("data-hash") || "").replace("#", ""))
                 .filter(Boolean);

@@ -1,12 +1,11 @@
 ---
-
+const { t} = Astro.props;
 ---
 <footer id="contacto" class="footer reveal">
     <div class="inner">
-        <h2 class="title">¿Trabajamos juntos?</h2>
+        <h2 class="title">{t("contactoTitle")}</h2>
         <p class="desc">
-            Abierto a proyectos, prácticas y colaboraciones.
-            Escríbeme o revisa mi trabajo.
+            {t("contactoDescription")}
         </p>
 
         <div class="actions">
@@ -22,7 +21,7 @@
                 GitHub
             </a>
 
-            <a class="f-btn linkedin" href="https://linkedin.com/in/renato-z-707313348" target="_blank">
+            <a class="f-btn linkedin" href="https://www.linkedin.com/in/renato-sebastian-rubber-zegarra-l%C3%B3pez-707313348/" target="_blank">
                 <img src="/linkedin.png" alt="LinkedIn" />
                 LinkedIn
             </a>
@@ -93,7 +92,6 @@
         background: var(--footer-btn-hover);
     }
 
-    /* colores sutiles */
     .f-btn.mail:hover{ border-color: #38ff4e; }
     .f-btn.github:hover{ border-color: #ffffff; }
     .f-btn.linkedin:hover{ border-color: #0a66c2; }
@@ -153,7 +151,6 @@
                 setTimeout(() => toast.classList.remove("show"), 1400);
             }
         } catch {
-            // si el navegador bloquea clipboard, no pasa nada
         }
     });
 </script>
