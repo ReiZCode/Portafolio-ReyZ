@@ -18,10 +18,10 @@ export const projects: Project[] = [
         title: "Gigmap - App mobile (Android)",
         desc: "GigMap es una plataforma que conecta a fans con conciertos y eventos musicales, permitiendo descubrir gigs, artistas y experiencias en vivo de forma sencilla e intuitiva.",
         image: "/gigmap-app.png",
-        demo: "https://example.com",
+        demo: "https://github.com/Gigmap-Project/Gigmap-mobile-flutter/releases/download/v0.1.0/app-release.apk",
         github: "https://github.com/Gigmap-Project/Gigmap-mobile-flutter",
         video: "https://www.youtube.com/embed/4ypL066T7xk",
-        gallery: ["/gigmap-app.png", "/gigmap-image.png"],
+        gallery: ["/gigmap-app.png", "/gigmap-image.png","/gigmap-app2.png","/gigmap-app3.png","/gigmap-app4.png"],
         stack: [
             { key: "FLUTTER", icon: "/flutter.png" },
             { key: "DART", icon: "/dart.png" },
@@ -64,8 +64,8 @@ export const projects: Project[] = [
         title: "Prodik - App web",
         desc: "App web de recomendación de productos que, a partir del historial de compras, utiliza el algoritmo de Dijkstra para sugerir productos.",
         image: "/Prodik.png",
-        demo: "https://example.com",
-        github: "https://github.com/example",
+        demo: "https://comple-front.onrender.com",
+        github: "https://github.com/ReiZCode/Backend-Prodik",
         gallery: ["/Prodik.png"],
         stack: [
             { key: "VUE", icon: "/vue.png" },
