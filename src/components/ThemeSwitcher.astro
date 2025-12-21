@@ -19,7 +19,6 @@
             root.setAttribute("data-theme", next);
             localStorage.setItem("theme", next);
 
-            // quita fade
             requestAnimationFrame(() => {
                 root.style.setProperty("--theme-fade", "0");
             });
