@@ -36,7 +36,7 @@ export const projects: Project[] = [
         image: "/gigmap-image.png",
         demo: "https://gigmap-project.github.io/Gigmap-LandingPage/",
         github: "https://github.com/Gigmap-Project/Gigmap-LandingPage",
-        gallery: ["/gigmap-image.png"],
+        gallery: ["/gigmap-image.png", "/landing-gigmap1.png","/landing-gigmap2.png","/landing-gigmap3.png","/landing-gigmap4.png", ],
         stack: [
             { key: "ASTRO", icon: "/astro.png" },
             { key: "HTML", icon: "/html.png" },
@@ -48,9 +48,9 @@ export const projects: Project[] = [
         title: "Colmena - App web",
         desc: "Colmena es un simulador web de créditos hipotecarios, enfocado en programas de vivienda como MiVivienda y Bono Techo.",
         image: "/colmena-image.png",
-        demo: "https://example.com",
-        github: "https://github.com/example",
-        gallery: ["/colmena-image.png"],
+        demo: "https://colmena-front.vercel.app/",
+        github: "https://github.com/Colmerna/Colmena-Back",
+        gallery: ["/colmena-image.png","/colmena-app1.png","/colmena-app2.png","/colmena-app3.png","/colmena-app4.png","/colmena-app5.png",],
         stack: [
             { key: "ANGULAR", icon: "/angular.png" },
             { key: "HTML", icon: "/html.png" },
@@ -66,7 +66,7 @@ export const projects: Project[] = [
         image: "/Prodik.png",
         demo: "https://comple-front.onrender.com",
         github: "https://github.com/ReiZCode/Backend-Prodik",
-        gallery: ["/Prodik.png"],
+        gallery: ["/Prodik.png","/Prodik-1.png","/Prodik-2.png","/Prodik-3.png",],
         stack: [
             { key: "VUE", icon: "/vue.png" },
             { key: "HTML", icon: "/html.png" },
